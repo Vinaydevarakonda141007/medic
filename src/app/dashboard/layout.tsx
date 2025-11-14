@@ -2,7 +2,7 @@
 
 import {
   Bell,
-  ClipboardText,
+  ClipboardType,
   HeartPulse,
   Hospital,
   LayoutDashboard,
@@ -45,7 +45,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { href: '/dashboard/monitoring', label: 'Monitoring', icon: HeartPulse },
     { href: '/dashboard/consult', label: 'Consult', icon: Stethoscope },
-    { href: '/dashboard/prescriptions', label: 'Prescriptions', icon: ClipboardText },
+    { href: '/dashboard/prescriptions', label: 'Prescriptions', icon: ClipboardType },
     { href: '/dashboard/first-aid', label: 'First Aid', icon: Bell },
     { href: '/dashboard/locations', label: 'Locations', icon: Hospital },
     { href: '/dashboard/profile', label: 'Profile', icon: UserIcon },
