@@ -1,9 +1,9 @@
 'use client';
 
-import { BarChart, Bed, Flame, Footprints, HeartPulse, LineChart, TrendingUp } from 'lucide-react';
+import { Bed, Flame, Footprints, HeartPulse, TrendingUp } from 'lucide-react';
+import { Bar, BarChart, CartesianGrid, Line, ComposedChart, XAxis, YAxis } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from '@/components/ui/chart';
-import { Bar, CartesianGrid, Line, XAxis, YAxis, ComposedChart } from 'recharts';
 
 const chartData = [
   { date: '2024-05-01', heartRate: 72, steps: 8234, sleep: 450 },
