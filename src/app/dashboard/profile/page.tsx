@@ -22,7 +22,15 @@ export default function ProfilePage() {
 
   const form = useForm<UserFormValues>({
     resolver: zodResolver(UserSchema),
-    defaultValues: user || {},
+    defaultValues: user || {
+        name: '',
+        gender: undefined,
+        age: '' as unknown as number,
+        heightCm: '' as unknown as number,
+        weightKg: '' as unknown as number,
+        demographic: '',
+        existingHealthIssues: '',
+    },
   });
 
   useEffect(() => {
@@ -97,7 +105,7 @@ export default function ProfilePage() {
                     <FormItem>
                       <FormLabel>Age</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="30" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || undefined)} />
+                        <Input type="number" placeholder="30" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.value === '' ? '' : parseInt(e.target.value, 10))} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -112,7 +120,7 @@ export default function ProfilePage() {
                     <FormItem>
                       <FormLabel>Height (cm)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="175" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || undefined)} />
+                        <Input type="number" placeholder="175" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.value === '' ? '' : parseInt(e.target.value, 10))} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -125,7 +133,7 @@ export default function ProfilePage() {
                     <FormItem>
                       <FormLabel>Weight (kg)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="70" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || undefined)} />
+                        <Input type="number" placeholder="70" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.value === '' ? '' : parseInt(e.target.value, 10))} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

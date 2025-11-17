@@ -30,9 +30,9 @@ export default function EnrollmentPage() {
     defaultValues: {
       name: '',
       gender: undefined,
-      heightCm: undefined,
-      weightKg: undefined,
-      age: undefined,
+      heightCm: '' as unknown as number,
+      weightKg: '' as unknown as number,
+      age: '' as unknown as number,
       demographic: '',
       existingHealthIssues: '',
     },
@@ -130,7 +130,7 @@ export default function EnrollmentPage() {
                       <FormItem>
                         <FormLabel>Age</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="30" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || undefined)} />
+                          <Input type="number" placeholder="30" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.value === '' ? '' : parseInt(e.target.value, 10))} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -145,7 +145,7 @@ export default function EnrollmentPage() {
                       <FormItem>
                         <FormLabel>Height (cm)</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="175" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || undefined)} />
+                          <Input type="number" placeholder="175" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.value === '' ? '' : parseInt(e.target.value, 10))} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -158,7 +158,7 @@ export default function EnrollmentPage() {
                       <FormItem>
                         <FormLabel>Weight (kg)</FormLabel>
                         <FormControl>
-                          <Input type="number" placeholder="70" {...field} onChange={e => field.onChange(parseInt(e.target.value, 10) || undefined)} />
+                          <Input type="number" placeholder="70" {...field} value={field.value ?? ''} onChange={e => field.onChange(e.target.value === '' ? '' : parseInt(e.target.value, 10))} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
